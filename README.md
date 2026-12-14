@@ -29,6 +29,24 @@ const files = createTurboWarpSb3AppSourceFiles({
 });
 ```
 
+## Options
+
+`createTurboWarpSb3AppSourceFiles(options)` accepts the following options. Invalid values throw a `TypeError`.
+
+| Option | Required | Description |
+| --- | --- | --- |
+| `agent` | yes | Non-empty string written to `meta.agent` of `project.source.json`. |
+| `extension.id` | yes | Extension ID. Must be an ASCII identifier (`/^[A-Za-z][A-Za-z0-9_]*$/`). It becomes the key of `extensionURLs` (`embedded-extension:<path>`). |
+| `extension.path` | yes | Safe relative POSIX path of the extension file in the returned map (no leading `/`, no `\`, no empty, `.` or `..` segments). |
+| `extension.source` | yes | Extension code as `string`, `Buffer` or `Uint8Array`. |
+| `extension.mediaType` | no | Media type recorded in `embedded-extensions.json`. Defaults to `text/javascript`. |
+| `extension.parameters` | no | String array recorded in `embedded-extensions.json`. Defaults to `[]`. |
+| `extension.encoding` | no | Only `'base64'` is accepted (the default). |
+| `stageBackdrop.svg` | no | Backdrop SVG as `string`, `Buffer` or `Uint8Array`. Defaults to a plain dark 480x360 rectangle. |
+| `stageBackdrop.name` | no | Backdrop costume name. Defaults to `Title`. |
+
+The returned `Map<string, Buffer>` contains `project.source.json`, `embedded-extensions.json`, `sb3-source.json`, `assets/<md5>.svg` (the backdrop, named by the MD5 of its bytes) and the extension file at `extension.path`.
+
 ## Development
 
 ```bash
