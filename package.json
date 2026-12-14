@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-sb3-source-builder",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "App-neutral SB3 source-file builders for TurboWarp applications.",
   "author": {
     "name": "Hiroya Kubo",
